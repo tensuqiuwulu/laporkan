@@ -6,17 +6,33 @@ import 'package:latlong2/latlong.dart';
 import 'package:provider/provider.dart';
 import '../providers/report_provider.dart';
 
-
+/// DetailReportPage adalah halaman untuk menampilkan detail laporan kejadian.
+///
+/// Halaman ini menampilkan:
+/// - Gambar bukti kejadian
+/// - Informasi laporan (judul, kategori, waktu, deskripsi)
+/// - Alamat dan peta lokasi kejadian
+/// - Tombol hapus laporan di AppBar
 class DetailReportPage extends StatelessWidget {
+  /// Report yang akan ditampilkan detailnya.
   final Report report;
 
+  /// Constructor yang menerima report sebagai parameter wajib.
   const DetailReportPage({super.key, required this.report});
 
+  /// Menghapus laporan dari database.
+  ///
+  /// [context] - BuildContext untuk akses provider dan navigasi.
+  ///
+  /// Proses:
+  /// 1. Mendapatkan ReportProvider dari context
+  /// 2. Memanggil deleteReport dengan ID laporan
+  /// 3. Jika berhasil, kembali ke halaman sebelumnya dan menampilkan SnackBar
   void _deleteReport(BuildContext context) {
     final provider = Provider.of<ReportProvider>(context, listen: false);
     if (report.id != null) {
       provider.deleteReport(report.id!).then((_) {
-        // Pop DetailPage
+        // Kembali ke halaman sebelumnya setelah berhasil menghapus
         if (context.mounted) {
            Navigator.pop(context);
            ScaffoldMessenger.of(context).showSnackBar(
@@ -24,58 +40,27 @@ class DetailReportPage extends StatelessWidget {
            );
         }
       });
-
     }
   }
 
-
+  /// Membangun widget tree untuk halaman detail laporan.
+  ///
+  /// Layout:
+  /// - AppBar dengan judul dan tombol hapus
+  /// - Gambar laporan (jika ada)
+  /// - Section informasi: judul, kategori, waktu, deskripsi
+  /// - Section lokasi: alamat dan peta dengan marker
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Detail Laporan'),
         actions: [
+          // Tombol hapus dengan konfirmasi dialog
           IconButton(
             icon: const Icon(Icons.delete, color: Colors.red),
             onPressed: () {
-              // Delete Functionality
-              showDialog(
-                context: context,
-                builder: (context) => AlertDialog(
-                  title: const Text('Hapus Laporan?'),
-                  content: const Text('Apakah Anda yakin ingin menghapus laporan ini? Tindakan ini tidak dapat dibatalkan.'),
-                  actions: [
-                    TextButton(
-                      onPressed: () => Navigator.pop(context),
-                      child: const Text('Batal'),
-                    ),
-                    TextButton(
-                      child: const Text('Hapus', style: TextStyle(color: Colors.red)),
-                      onPressed: () {
-                        // Using context inside dialog could be tricky if not careful, keeping it simple
-                        // We need access to Provider from the parent context or ensure provider is up the tree.
-                        // Since dialog is new route, we generally use the context passed to builder if provider is above MaterialApp,
-                        // but here we are in same tree.
-                        
-                        // Close dialog first
-                        Navigator.pop(context);
-                        
-                        // Call delete
-                        // We need the context from DetailPage build method
-                        // But we are inside builder, so we need to capture outer context or use Provider.of with listen:false
-                        // Actually showDialog context usually has access if above MaterialApp. 
-                        // But let's use the outer context for provider which is 'context' from build.
-                        
-                        // Wait, showDialog's context might not find the provider if the provider is not a parent of the dialog.
-                        // But MultiProvider is at root. So it should work.
-                        
-                        // However, let's trigger it safely.
-                        _deleteReport(context);
-                      },
-                    ),
-                  ],
-                ),
-              );
+              _showDeleteConfirmationDialog(context);
             },
           ),
         ],
@@ -85,6 +70,7 @@ class DetailReportPage extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            // Menampilkan gambar laporan jika tersedia
             if (report.imagePath.isNotEmpty)
               Image.file(
                 File(report.imagePath),
@@ -97,39 +83,51 @@ class DetailReportPage extends StatelessWidget {
                 ),
               ),
             
+            // Section informasi laporan
             Padding(
               padding: const EdgeInsets.all(16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  // Judul laporan
                   Text(report.title, style: Theme.of(context).textTheme.headlineSmall),
                   const SizedBox(height: 8),
+                  
+                  // Chip kategori
                   Chip(label: Text(report.category)),
                   const SizedBox(height: 8),
+                  
+                  // Waktu pembuatan
                   Text('Waktu: ${report.createdAt}'),
                   const SizedBox(height: 16),
+                  
+                  // Label dan isi deskripsi
                   const Text('Deskripsi:', style: TextStyle(fontWeight: FontWeight.bold)),
                   Text(report.description),
                   const SizedBox(height: 16),
+                  
+                  // Label dan isi alamat lokasi
                   const Text('Lokasi:', style: TextStyle(fontWeight: FontWeight.bold)),
                   Text(report.address),
                   const SizedBox(height: 8),
                   
-                  // Map
+                  // Peta lokasi kejadian dengan marker
                   SizedBox(
                     height: 200,
                     child: FlutterMap(
                       options: MapOptions(
                         initialCenter: LatLng(report.latitude, report.longitude),
                         initialZoom: 15,
+                        // Nonaktifkan interaksi untuk tampilan statis
                         interactionOptions: const InteractionOptions(flags: InteractiveFlag.none),
                       ),
                       children: [
+                        // Layer tile OpenStreetMap
                         TileLayer(
                           urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
                           userAgentPackageName: 'com.example.lapor_kejadian_app',
                         ),
-
+                        // Layer marker lokasi kejadian
                         MarkerLayer(
                           markers: [
                             Marker(
@@ -148,6 +146,41 @@ class DetailReportPage extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  /// Menampilkan dialog konfirmasi sebelum menghapus laporan.
+  ///
+  /// [context] - BuildContext untuk menampilkan dialog dan akses provider.
+  ///
+  /// Dialog berisi:
+  /// - Judul konfirmasi
+  /// - Pesan peringatan bahwa tindakan tidak dapat dibatalkan
+  /// - Tombol Batal dan Hapus
+  void _showDeleteConfirmationDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Hapus Laporan?'),
+        content: const Text(
+          'Apakah Anda yakin ingin menghapus laporan ini? Tindakan ini tidak dapat dibatalkan.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: const Text('Batal'),
+          ),
+          TextButton(
+            child: const Text('Hapus', style: TextStyle(color: Colors.red)),
+            onPressed: () {
+              // Tutup dialog terlebih dahulu
+              Navigator.pop(dialogContext);
+              // Panggil fungsi hapus
+              _deleteReport(context);
+            },
+          ),
+        ],
       ),
     );
   }
