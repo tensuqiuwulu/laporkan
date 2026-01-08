@@ -4,35 +4,38 @@ import '../../../../core/database/database_helper.dart';
 import '../../domain/entities/report.dart';
 import '../../domain/repositories/report_repository.dart';
 import '../models/report_model.dart';
+import '../datasources/firebase_report_data_source.dart';
 
 /// ReportRepositoryImpl adalah implementasi konkret dari ReportRepository.
-///
+/// 
 /// Kelas ini merupakan bagian dari data layer dalam clean architecture.
 /// Bertanggung jawab untuk:
-/// - Mengakses database SQLite lokal untuk operasi CRUD laporan
+/// - Mengakses database SQLite lokal untuk operasi CRUD laporan (offline-first)
+/// - Mengakses Firebase Firestore untuk cloud sync
 /// - Memanggil API OpenStreetMap Nominatim untuk layanan geocoding
-///
-/// Menggunakan DatabaseHelper untuk manajemen koneksi database.
+/// - Mengelola sinkronisasi antara local dan cloud storage
+/// 
+/// Strategi: Offline-first - data disimpan ke SQLite dulu, lalu disync ke Firebase.
 class ReportRepositoryImpl implements ReportRepository {
   /// Helper untuk mengakses database SQLite.
   final DatabaseHelper dbHelper;
+  
+  /// Data source untuk operasi Firebase (opsional).
+  /// Null jika Firebase tidak tersedia/diinisialisasi.
+  final FirebaseReportDataSource? firebaseDataSource;
 
-  /// Constructor yang menerima DatabaseHelper melalui dependency injection.
-  ///
-  /// [dbHelper] - instance DatabaseHelper untuk akses database.
-  ReportRepositoryImpl(this.dbHelper);
+  /// Constructor yang menerima DatabaseHelper dan opsional FirebaseDataSource.
+  /// 
+  /// [dbHelper] - instance DatabaseHelper untuk akses database lokal.
+  /// [firebaseDataSource] - instance FirebaseReportDataSource untuk cloud sync (opsional).
+  ReportRepositoryImpl(this.dbHelper, {this.firebaseDataSource});
 
   /// Mengambil semua laporan dari database lokal.
-  ///
+  /// 
   /// Melakukan query ke tabel 'reports' dan mengurutkan hasil
   /// berdasarkan kolom 'created_at' secara descending (terbaru di atas).
-  ///
-  /// Returns: Future<List<Report>> - daftar semua laporan dari database.
-  ///
-  /// Proses:
-  /// 1. Mendapatkan instance database
-  /// 2. Query semua data dari tabel 'reports'
-  /// 3. Mengkonversi setiap row menjadi ReportModel
+  /// 
+  /// Returns: Future<List<Report>> - daftar semua laporan dari database lokal.
   @override
   Future<List<Report>> getReports() async {
     final db = await dbHelper.database;
@@ -40,38 +43,82 @@ class ReportRepositoryImpl implements ReportRepository {
     return result.map((json) => ReportModel.fromMap(json)).toList();
   }
 
-  /// Menyimpan laporan baru ke database lokal.
-  ///
+  /// Menyimpan laporan baru ke database lokal dan sync ke Firebase.
+  /// 
   /// [report] - objek Report yang akan disimpan.
-  ///
-  /// Proses:
-  /// 1. Mendapatkan instance database
-  /// 2. Mengkonversi Report entity ke ReportModel
-  /// 3. Mengkonversi model ke Map dan insert ke tabel 'reports'
-  ///
-  /// ID akan di-generate otomatis oleh database (autoincrement).
+  /// 
+  /// Proses (Offline-first):
+  /// 1. Simpan ke SQLite lokal terlebih dahulu (instant)
+  /// 2. Jika Firebase tersedia, sync ke cloud di background
+  /// 3. Update record lokal dengan firebase_id setelah sync berhasil
   @override
   Future<void> saveReport(Report report) async {
     final db = await dbHelper.database;
     final reportModel = ReportModel.fromEntity(report);
-    await db.insert('reports', reportModel.toMap());
+    
+    // Simpan ke SQLite lokal dulu
+    final localId = await db.insert('reports', reportModel.toMap());
+
+    // Sync ke Firebase jika tersedia
+    if (firebaseDataSource != null) {
+      _syncToFirebase(localId, report);
+    }
+  }
+
+  /// Sync laporan ke Firebase di background.
+  ///
+  /// [localId] - ID laporan di SQLite.
+  /// [report] - objek Report yang akan di-sync.
+  ///
+  /// Catatan: Berjalan async tanpa blocking UI.
+  Future<void> _syncToFirebase(int localId, Report report) async {
+    try {
+      final firebaseId = await firebaseDataSource!.saveReport(report);
+      if (firebaseId != null) {
+        // Update record lokal dengan firebase_id
+        await dbHelper.updateFirebaseId(localId, firebaseId, null);
+        print('Report synced to Firebase: $firebaseId');
+      }
+    } catch (e) {
+      print('Failed to sync report to Firebase: $e');
+      // Laporan tetap tersimpan lokal, akan di-retry nanti
+    }
+  }
+
+  /// Sync semua laporan yang belum tersync ke Firebase.
+  ///
+  /// Digunakan saat koneksi internet kembali aktif atau saat startup aplikasi.
+  ///
+  /// Returns: Future<int> - jumlah laporan yang berhasil di-sync.
+  Future<int> syncPendingReports() async {
+    if (firebaseDataSource == null) return 0;
+
+    final unsyncedReports = await dbHelper.getUnsyncedReports();
+    int syncedCount = 0;
+
+    for (final reportMap in unsyncedReports) {
+      try {
+        final report = ReportModel.fromMap(reportMap);
+        final firebaseId = await firebaseDataSource!.saveReport(report);
+
+        if (firebaseId != null && report.id != null) {
+          await dbHelper.updateFirebaseId(report.id!, firebaseId, null);
+          syncedCount++;
+        }
+      } catch (e) {
+        print('Failed to sync report ${reportMap['id']}: $e');
+      }
+    }
+
+    return syncedCount;
   }
 
   /// Melakukan reverse geocoding menggunakan OpenStreetMap Nominatim API.
-  ///
+  /// 
   /// [lat] - koordinat latitude lokasi.
   /// [lng] - koordinat longitude lokasi.
-  ///
+  /// 
   /// Returns: Future<String> - alamat lengkap hasil reverse geocoding.
-  ///
-  /// Proses:
-  /// 1. Membuat URL request ke Nominatim API dengan koordinat
-  /// 2. Mengirim HTTP GET request dengan User-Agent header
-  /// 3. Parse response JSON dan ambil 'display_name'
-  ///
-  /// Jika request gagal atau terjadi error, mengembalikan pesan error.
-  ///
-  /// Catatan: Nominatim API memerlukan User-Agent yang valid.
   @override
   Future<String> getAddress(double lat, double lng) async {
     try {
@@ -90,21 +137,10 @@ class ReportRepositoryImpl implements ReportRepository {
   }
 
   /// Mencari lokasi berdasarkan query menggunakan OpenStreetMap Nominatim API.
-  ///
-  /// [query] - kata kunci pencarian lokasi (nama tempat, alamat, dll).
-  ///
+  /// 
+  /// [query] - kata kunci pencarian lokasi.
+  /// 
   /// Returns: Future<List<Map<String, dynamic>>> - daftar hasil pencarian.
-  /// Setiap item berisi:
-  /// - 'display_name': Nama lokasi yang ditampilkan
-  /// - 'lat': Koordinat latitude (double)
-  /// - 'lon': Koordinat longitude (double)
-  ///
-  /// Proses:
-  /// 1. Membuat URL request ke Nominatim search API dengan query
-  /// 2. Limit hasil maksimal 5 lokasi
-  /// 3. Parse response JSON dan mapping ke format yang dibutuhkan
-  ///
-  /// Mengembalikan list kosong jika tidak ada hasil atau terjadi error.
   @override
   Future<List<Map<String, dynamic>>> searchLocation(String query) async {
     try {
@@ -126,18 +162,32 @@ class ReportRepositoryImpl implements ReportRepository {
     }
   }
 
-  /// Menghapus laporan dari database berdasarkan ID.
-  ///
-  /// [id] - ID unik laporan yang akan dihapus.
-  ///
+  /// Menghapus laporan dari database lokal dan Firebase.
+  /// 
+  /// [id] - ID unik laporan di SQLite.
+  /// 
   /// Proses:
-  /// 1. Mendapatkan instance database
-  /// 2. Menghapus row dari tabel 'reports' dengan kondisi id = [id]
-  ///
-  /// Catatan: Penghapusan bersifat permanen dan tidak dapat dibatalkan.
+  /// 1. Ambil firebase_id dari record lokal
+  /// 2. Hapus dari Firebase jika ada firebase_id
+  /// 3. Hapus dari SQLite lokal
   @override
   Future<void> deleteReport(int id) async {
     final db = await dbHelper.database;
+    
+    // Ambil firebase_id dulu sebelum hapus
+    final results = await db.query('reports', where: 'id = ?', whereArgs: [id]);
+    if (results.isNotEmpty) {
+      final firebaseId = results.first['firebase_id'] as String?;
+
+      // Hapus dari Firebase jika ada firebase_id
+      if (firebaseId != null &&
+          firebaseId.isNotEmpty &&
+          firebaseDataSource != null) {
+        await firebaseDataSource!.deleteReport(firebaseId);
+      }
+    }
+
+    // Hapus dari SQLite lokal
     await db.delete('reports', where: 'id = ?', whereArgs: [id]);
   }
 }

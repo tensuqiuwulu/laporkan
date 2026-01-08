@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-01-08T11:53:00.000Z" agent="LaporKejadian Class Diagram" version="21.0.0" etag="class-diagram" type="device">
+  <diagram id="class-diagram-laporkejadian" name="Class Diagram">
+    <mxGraphModel dx="1434" dy="780" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- DOMAIN LAYER HEADER -->
+        <mxCell id="domain-header" value="📦 DOMAIN LAYER" style="text;html=1;strokeColor=none;fillColor=#dae8fc;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="480" height="30" as="geometry" />
+        </mxCell>
+        
+        <!-- Report Entity -->
+        <mxCell id="report" value="Report" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="40" y="60" width="200" height="280" as="geometry" />
+        </mxCell>
+        <mxCell id="report-attr" value="+ id: int?&#xa;+ firebaseId: String?&#xa;+ title: String&#xa;+ description: String&#xa;+ category: String&#xa;+ imagePath: String&#xa;+ imageUrl: String?&#xa;+ latitude: double&#xa;+ longitude: double&#xa;+ address: String&#xa;+ createdAt: String&#xa;+ isSynced: bool" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="report">
+          <mxGeometry y="26" width="200" height="194" as="geometry" />
+        </mxCell>
+        <mxCell id="report-line" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#6c8ebf;" vertex="1" parent="report">
+          <mxGeometry y="220" width="200" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="report-method" value="+ copyWith(): Report" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="report">
+          <mxGeometry y="228" width="200" height="52" as="geometry" />
+        </mxCell>
+        
+        <!-- ReportRepository Interface -->
+        <mxCell id="repo-interface" value="&lt;&lt;interface&gt;&gt;&#xa;ReportRepository" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="280" y="60" width="240" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="repo-line" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#6c8ebf;" vertex="1" parent="repo-interface">
+          <mxGeometry y="40" width="240" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="repo-method" value="+ getReports(): Future&lt;List&lt;Report&gt;&gt;&#xa;+ saveReport(Report): Future&lt;void&gt;&#xa;+ getAddress(lat, lng): Future&lt;String&gt;&#xa;+ searchLocation(query): Future&lt;List&gt;&#xa;+ deleteReport(id): Future&lt;void&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="repo-interface">
+          <mxGeometry y="48" width="240" height="112" as="geometry" />
+        </mxCell>
+        
+        <!-- GetReports UseCase -->
+        <mxCell id="uc-get" value="GetReports" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="40" y="360" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-get-attr" value="- repository: ReportRepository" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="uc-get">
+          <mxGeometry y="26" width="180" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-get-method" value="+ call(): Future&lt;List&lt;Report&gt;&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="uc-get">
+          <mxGeometry y="52" width="180" height="28" as="geometry" />
+        </mxCell>
+        
+        <!-- SaveReport UseCase -->
+        <mxCell id="uc-save" value="SaveReport" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="240" y="360" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-save-attr" value="- repository: ReportRepository" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="uc-save">
+          <mxGeometry y="26" width="180" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-save-method" value="+ call(Report): Future&lt;void&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="uc-save">
+          <mxGeometry y="52" width="180" height="28" as="geometry" />
+        </mxCell>
+        
+        <!-- DeleteReport UseCase -->
+        <mxCell id="uc-delete" value="DeleteReport" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="440" y="360" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-delete-attr" value="- repository: ReportRepository" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="uc-delete">
+          <mxGeometry y="26" width="180" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-delete-method" value="+ call(int): Future&lt;void&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="uc-delete">
+          <mxGeometry y="52" width="180" height="28" as="geometry" />
+        </mxCell>
+        
+        <!-- GetAddress UseCase -->
+        <mxCell id="uc-addr" value="GetAddress" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="40" y="460" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-addr-attr" value="- repository: ReportRepository" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="uc-addr">
+          <mxGeometry y="26" width="180" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-addr-method" value="+ call(lat, lng): Future&lt;String&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="uc-addr">
+          <mxGeometry y="52" width="180" height="28" as="geometry" />
+        </mxCell>
+        
+        <!-- SearchLocation UseCase -->
+        <mxCell id="uc-search" value="SearchLocation" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="240" y="460" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-search-attr" value="- repository: ReportRepository" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="uc-search">
+          <mxGeometry y="26" width="180" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-search-method" value="+ call(query): Future&lt;List&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="uc-search">
+          <mxGeometry y="52" width="180" height="28" as="geometry" />
+        </mxCell>
+        
+        <!-- DATA LAYER HEADER -->
+        <mxCell id="data-header" value="💾 DATA LAYER" style="text;html=1;strokeColor=none;fillColor=#d5e8d4;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="660" y="20" width="480" height="30" as="geometry" />
+        </mxCell>
+        
+        <!-- ReportModel -->
+        <mxCell id="model" value="ReportModel" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="660" y="60" width="220" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="model-line" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#82b366;" vertex="1" parent="model">
+          <mxGeometry y="26" width="220" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="model-method" value="+ fromMap(Map): ReportModel&#xa;+ toMap(): Map&#xa;+ fromFirestore(Doc): ReportModel&#xa;+ toFirestore(): Map&#xa;+ fromEntity(Report): ReportModel" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="model">
+          <mxGeometry y="34" width="220" height="116" as="geometry" />
+        </mxCell>
+        
+        <!-- ReportRepositoryImpl -->
+        <mxCell id="repo-impl" value="ReportRepositoryImpl" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="900" y="60" width="240" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="repo-impl-attr" value="- dbHelper: DatabaseHelper&#xa;- firebaseDataSource: FirebaseDataSource?" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="repo-impl">
+          <mxGeometry y="26" width="240" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="repo-impl-line" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#82b366;" vertex="1" parent="repo-impl">
+          <mxGeometry y="70" width="240" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="repo-impl-method" value="+ getReports(): Future&lt;List&lt;Report&gt;&gt;&#xa;+ saveReport(Report): Future&lt;void&gt;&#xa;+ getAddress(lat, lng): Future&lt;String&gt;&#xa;+ searchLocation(query): Future&lt;List&gt;&#xa;+ deleteReport(id): Future&lt;void&gt;&#xa;+ syncPendingReports(): Future&lt;int&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="repo-impl">
+          <mxGeometry y="78" width="240" height="122" as="geometry" />
+        </mxCell>
+        
+        <!-- DatabaseHelper -->
+        <mxCell id="db-helper" value="&lt;&lt;Singleton&gt;&gt;&#xa;DatabaseHelper" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="660" y="240" width="220" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="db-helper-attr" value="- _database: Database?&#xa;+ instance: DatabaseHelper" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="db-helper">
+          <mxGeometry y="40" width="220" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="db-helper-line" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#82b366;" vertex="1" parent="db-helper">
+          <mxGeometry y="76" width="220" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="db-helper-method" value="+ database: Future&lt;Database&gt;&#xa;+ updateFirebaseId(): Future&lt;void&gt;&#xa;+ getUnsyncedReports(): Future&lt;List&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="db-helper">
+          <mxGeometry y="84" width="220" height="56" as="geometry" />
+        </mxCell>
+        
+        <!-- FirebaseReportDataSource -->
+        <mxCell id="firebase-ds" value="FirebaseReportDataSource" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="900" y="280" width="240" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="firebase-ds-attr" value="- _firebaseService: FirebaseService" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="firebase-ds">
+          <mxGeometry y="26" width="240" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="firebase-ds-line" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#82b366;" vertex="1" parent="firebase-ds">
+          <mxGeometry y="52" width="240" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="firebase-ds-method" value="+ getReports(): Future&lt;List&lt;Report&gt;&gt;&#xa;+ saveReport(Report): Future&lt;String?&gt;&#xa;+ deleteReport(id): Future&lt;bool&gt;&#xa;+ uploadImage(File): Future&lt;String?&gt;&#xa;+ watchReports(): Stream&lt;List&lt;Report&gt;&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="firebase-ds">
+          <mxGeometry y="60" width="240" height="100" as="geometry" />
+        </mxCell>
+        
+        <!-- PRESENTATION LAYER HEADER -->
+        <mxCell id="pres-header" value="🖥️ PRESENTATION LAYER" style="text;html=1;strokeColor=none;fillColor=#ffe6cc;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="570" width="500" height="30" as="geometry" />
+        </mxCell>
+        
+        <!-- AuthProvider -->
+        <mxCell id="auth-provider" value="&lt;&lt;ChangeNotifier&gt;&gt;&#xa;AuthProvider" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="40" y="620" width="200" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="auth-provider-attr" value="- _isLoggedIn: bool&#xa;- _isLoading: bool&#xa;- _error: String?&#xa;- _username: String?" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="auth-provider">
+          <mxGeometry y="40" width="200" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="auth-provider-line" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#d79b00;" vertex="1" parent="auth-provider">
+          <mxGeometry y="104" width="200" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="auth-provider-method" value="+ login(user, pass): Future&lt;bool&gt;&#xa;+ logout(): void&#xa;+ clearError(): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="auth-provider">
+          <mxGeometry y="112" width="200" height="68" as="geometry" />
+        </mxCell>
+        
+        <!-- ReportProvider -->
+        <mxCell id="report-provider" value="&lt;&lt;ChangeNotifier&gt;&gt;&#xa;ReportProvider" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="260" y="620" width="230" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="report-provider-attr" value="- _reports: List&lt;Report&gt;&#xa;- _isLoading: bool&#xa;- _error: String?" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="report-provider">
+          <mxGeometry y="40" width="230" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="report-provider-line" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#d79b00;" vertex="1" parent="report-provider">
+          <mxGeometry y="94" width="230" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="report-provider-method" value="+ loadReports(): Future&lt;void&gt;&#xa;+ addReport(Report): Future&lt;void&gt;&#xa;+ fetchAddress(lat, lng): Future&lt;String&gt;&#xa;+ searchLocation(query): Future&lt;List&gt;&#xa;+ deleteReport(id): Future&lt;void&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="report-provider">
+          <mxGeometry y="102" width="230" height="98" as="geometry" />
+        </mxCell>
+        
+        <!-- Pages -->
+        <mxCell id="pages-group" value="Pages" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="510" y="620" width="160" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="pages-list" value="LoginPage&#xa;HomePage&#xa;AddReportPage&#xa;DetailReportPage&#xa;PickLocationPage" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="pages-group">
+          <mxGeometry y="26" width="160" height="104" as="geometry" />
+        </mxCell>
+        
+        <!-- RELATIONSHIPS -->
+        <!-- UseCase to ReportRepository -->
+        <mxCell id="rel-uc-repo-1" value="" style="endArrow=open;endSize=12;dashed=1;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="uc-get" target="repo-interface">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- ReportModel extends Report -->
+        <mxCell id="rel-extends" value="" style="endArrow=block;endSize=16;endFill=0;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="model" target="report">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-extends-label" value="extends" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="rel-extends">
+          <mxGeometry x="-0.2" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- ReportRepositoryImpl implements ReportRepository -->
+        <mxCell id="rel-implements" value="" style="endArrow=block;endSize=16;endFill=0;dashed=1;html=1;exitX=0;exitY=0.25;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="repo-impl" target="repo-interface">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-implements-label" value="implements" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="rel-implements">
+          <mxGeometry x="-0.2" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- ReportRepositoryImpl uses DatabaseHelper -->
+        <mxCell id="rel-uses-db" value="" style="endArrow=open;endSize=12;dashed=1;html=1;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="repo-impl" target="db-helper">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- ReportRepositoryImpl uses FirebaseDataSource -->
+        <mxCell id="rel-uses-firebase" value="" style="endArrow=open;endSize=12;dashed=1;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="repo-impl" target="firebase-ds">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

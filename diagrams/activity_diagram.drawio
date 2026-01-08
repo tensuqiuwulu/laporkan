@@ -1,0 +1,607 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-01-08T12:00:00.000Z" agent="LaporKejadian Activity Diagram" version="21.0.0" etag="activity-diagram" type="device">
+  <diagram id="activity-login" name="1. Login">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- Title -->
+        <mxCell id="title" value="Activity Diagram: Login" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="275" y="20" width="300" height="30" as="geometry" />
+        </mxCell>
+        
+        <!-- Initial Node -->
+        <mxCell id="start" value="" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="400" y="70" width="30" height="30" as="geometry" />
+        </mxCell>
+        
+        <!-- Buka Aplikasi -->
+        <mxCell id="act1" value="Buka Aplikasi" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="345" y="130" width="140" height="40" as="geometry" />
+        </mxCell>
+        
+        <!-- Tampilkan Halaman Login -->
+        <mxCell id="act2" value="Tampilkan Halaman Login" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="345" y="200" width="140" height="40" as="geometry" />
+        </mxCell>
+        
+        <!-- Input Username & Password -->
+        <mxCell id="act3" value="Masukkan Username&#xa;&amp; Password" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="345" y="270" width="140" height="50" as="geometry" />
+        </mxCell>
+        
+        <!-- Decision: Validasi Input -->
+        <mxCell id="dec1" value="Input Valid?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="360" y="350" width="110" height="70" as="geometry" />
+        </mxCell>
+        
+        <!-- Tampilkan Error -->
+        <mxCell id="act4" value="Tampilkan&#xa;Pesan Error" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="540" y="350" width="100" height="50" as="geometry" />
+        </mxCell>
+        
+        <!-- Decision: Cek Kredensial -->
+        <mxCell id="dec2" value="Kredensial&#xa;Benar?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="360" y="460" width="110" height="70" as="geometry" />
+        </mxCell>
+        
+        <!-- Login Gagal -->
+        <mxCell id="act5" value="Tampilkan Pesan&#xa;Login Gagal" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="540" y="460" width="100" height="50" as="geometry" />
+        </mxCell>
+        
+        <!-- Simpan Status Login -->
+        <mxCell id="act6" value="Simpan Status Login" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="345" y="570" width="140" height="40" as="geometry" />
+        </mxCell>
+        
+        <!-- Navigasi ke Home -->
+        <mxCell id="act7" value="Navigasi ke&#xa;Halaman Utama" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="345" y="640" width="140" height="50" as="geometry" />
+        </mxCell>
+        
+        <!-- Final Node -->
+        <mxCell id="end" value="" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#000000;strokeWidth=3;" vertex="1" parent="1">
+          <mxGeometry x="400" y="720" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="end-inner" value="" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="405" y="725" width="20" height="20" as="geometry" />
+        </mxCell>
+        
+        <!-- Arrows -->
+        <mxCell id="arr1" value="" style="endArrow=classic;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="start" target="act1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arr2" value="" style="endArrow=classic;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="act1" target="act2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arr3" value="" style="endArrow=classic;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="act2" target="act3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arr4" value="" style="endArrow=classic;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="act3" target="dec1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arr5" value="Tidak" style="endArrow=classic;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="dec1" target="act4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arr6" value="" style="endArrow=classic;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="act4" target="act3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="590" y="295" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arr7" value="Ya" style="endArrow=classic;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="dec1" target="dec2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arr8" value="Tidak" style="endArrow=classic;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="dec2" target="act5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arr9" value="" style="endArrow=classic;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="act5" target="act3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="590" y="295" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arr10" value="Ya" style="endArrow=classic;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="dec2" target="act6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arr11" value="" style="endArrow=classic;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="act6" target="act7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arr12" value="" style="endArrow=classic;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="act7" target="end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  
+  <diagram id="activity-create-report" name="2. Buat Laporan">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- Title -->
+        <mxCell id="title2" value="Activity Diagram: Buat Laporan Kejadian" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="350" y="20" width="400" height="30" as="geometry" />
+        </mxCell>
+        
+        <!-- Initial Node -->
+        <mxCell id="cr-start" value="" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="535" y="70" width="30" height="30" as="geometry" />
+        </mxCell>
+        
+        <!-- Tekan Tombol Tambah -->
+        <mxCell id="cr-act1" value="Tekan Tombol&#xa;Tambah Laporan" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="480" y="130" width="140" height="50" as="geometry" />
+        </mxCell>
+        
+        <!-- Buka Form -->
+        <mxCell id="cr-act2" value="Buka Halaman&#xa;Form Laporan" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="480" y="210" width="140" height="50" as="geometry" />
+        </mxCell>
+        
+        <!-- Ambil Foto -->
+        <mxCell id="cr-act3" value="Ambil Foto&#xa;dari Kamera" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="480" y="290" width="140" height="50" as="geometry" />
+        </mxCell>
+        
+        <!-- Decision: Foto Berhasil -->
+        <mxCell id="cr-dec1" value="Foto&#xa;Berhasil?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="495" y="370" width="110" height="70" as="geometry" />
+        </mxCell>
+        
+        <!-- Error Kamera -->
+        <mxCell id="cr-err1" value="Tampilkan&#xa;Error Kamera" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="680" y="370" width="100" height="50" as="geometry" />
+        </mxCell>
+        
+        <!-- Preview Foto -->
+        <mxCell id="cr-act4" value="Tampilkan&#xa;Preview Foto" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="480" y="480" width="140" height="50" as="geometry" />
+        </mxCell>
+        
+        <!-- Ambil Lokasi GPS -->
+        <mxCell id="cr-act5" value="Ambil Lokasi GPS&#xa;Otomatis" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="480" y="560" width="140" height="50" as="geometry" />
+        </mxCell>
+        
+        <!-- Decision: GPS Aktif -->
+        <mxCell id="cr-dec2" value="GPS&#xa;Aktif?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="495" y="640" width="110" height="70" as="geometry" />
+        </mxCell>
+        
+        <!-- GPS Error -->
+        <mxCell id="cr-err2" value="Tampilkan Pesan&#xa;GPS Tidak Aktif" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="200" y="645" width="120" height="50" as="geometry" />
+        </mxCell>
+        
+        <!-- Decision: Pilih Manual -->
+        <mxCell id="cr-dec3" value="Pilih Lokasi&#xa;Manual?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="205" y="740" width="110" height="70" as="geometry" />
+        </mxCell>
+        
+        <!-- Buka Peta -->
+        <mxCell id="cr-act6" value="Buka Peta&#xa;Pilih Lokasi" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="200" y="850" width="120" height="50" as="geometry" />
+        </mxCell>
+        
+        <!-- Pilih Titik -->
+        <mxCell id="cr-act7" value="Pilih Titik di Peta" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="200" y="930" width="120" height="40" as="geometry" />
+        </mxCell>
+        
+        <!-- Konversi Alamat -->
+        <mxCell id="cr-act8" value="Konversi&#xa;Koordinat ke Alamat" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="480" y="760" width="140" height="50" as="geometry" />
+        </mxCell>
+        
+        <!-- Tampilkan Alamat -->
+        <mxCell id="cr-act9" value="Tampilkan Alamat" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="480" y="840" width="140" height="40" as="geometry" />
+        </mxCell>
+        
+        <!-- Input Judul -->
+        <mxCell id="cr-act10" value="Input Judul Laporan" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="480" y="910" width="140" height="40" as="geometry" />
+        </mxCell>
+        
+        <!-- Pilih Kategori -->
+        <mxCell id="cr-act11" value="Pilih Kategori" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="480" y="980" width="140" height="40" as="geometry" />
+        </mxCell>
+        
+        <!-- Input Deskripsi -->
+        <mxCell id="cr-act12" value="Input Deskripsi" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="480" y="1050" width="140" height="40" as="geometry" />
+        </mxCell>
+        
+        <!-- Tekan Simpan -->
+        <mxCell id="cr-act13" value="Tekan Tombol Simpan" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="480" y="1120" width="140" height="40" as="geometry" />
+        </mxCell>
+        
+        <!-- Decision: Validasi Form -->
+        <mxCell id="cr-dec4" value="Form&#xa;Valid?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="495" y="1190" width="110" height="70" as="geometry" />
+        </mxCell>
+        
+        <!-- Error Validasi -->
+        <mxCell id="cr-err3" value="Tampilkan&#xa;Pesan Error" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="680" y="1195" width="100" height="50" as="geometry" />
+        </mxCell>
+        
+        <!-- Simpan ke DB -->
+        <mxCell id="cr-act14" value="Simpan ke&#xa;Database Lokal" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="480" y="1300" width="140" height="50" as="geometry" />
+        </mxCell>
+        
+        <!-- Notifikasi Sukses -->
+        <mxCell id="cr-act15" value="Tampilkan&#xa;Notifikasi Sukses" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="480" y="1380" width="140" height="50" as="geometry" />
+        </mxCell>
+        
+        <!-- Kembali -->
+        <mxCell id="cr-act16" value="Kembali ke&#xa;Daftar Laporan" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="480" y="1460" width="140" height="50" as="geometry" />
+        </mxCell>
+        
+        <!-- Final Node -->
+        <mxCell id="cr-end" value="" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#000000;strokeWidth=3;" vertex="1" parent="1">
+          <mxGeometry x="535" y="1540" width="30" height="30" as="geometry" />
+        </mxCell>
+        
+        <!-- Batalkan -->
+        <mxCell id="cr-cancel" value="Batalkan" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="60" y="760" width="80" height="40" as="geometry" />
+        </mxCell>
+        
+        <!-- Arrows -->
+        <mxCell id="cr-arr1" value="" style="endArrow=classic;html=1;" edge="1" parent="1" source="cr-start" target="cr-act1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cr-arr2" value="" style="endArrow=classic;html=1;" edge="1" parent="1" source="cr-act1" target="cr-act2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cr-arr3" value="" style="endArrow=classic;html=1;" edge="1" parent="1" source="cr-act2" target="cr-act3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cr-arr4" value="" style="endArrow=classic;html=1;" edge="1" parent="1" source="cr-act3" target="cr-dec1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cr-arr5" value="Tidak" style="endArrow=classic;html=1;" edge="1" parent="1" source="cr-dec1" target="cr-err1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cr-arr6" value="" style="endArrow=classic;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="cr-err1" target="cr-act3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="730" y="315" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cr-arr7" value="Ya" style="endArrow=classic;html=1;" edge="1" parent="1" source="cr-dec1" target="cr-act4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cr-arr8" value="" style="endArrow=classic;html=1;" edge="1" parent="1" source="cr-act4" target="cr-act5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cr-arr9" value="" style="endArrow=classic;html=1;" edge="1" parent="1" source="cr-act5" target="cr-dec2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cr-arr10" value="Tidak" style="endArrow=classic;html=1;" edge="1" parent="1" source="cr-dec2" target="cr-err2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cr-arr11" value="" style="endArrow=classic;html=1;" edge="1" parent="1" source="cr-err2" target="cr-dec3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cr-arr12" value="Ya" style="endArrow=classic;html=1;" edge="1" parent="1" source="cr-dec3" target="cr-act6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cr-arr13" value="Tidak" style="endArrow=classic;html=1;" edge="1" parent="1" source="cr-dec3" target="cr-cancel">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cr-arr14" value="" style="endArrow=classic;html=1;" edge="1" parent="1" source="cr-act6" target="cr-act7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cr-arr15" value="" style="endArrow=classic;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="cr-act7" target="cr-act8">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="260" y="785" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cr-arr16" value="Ya" style="endArrow=classic;html=1;" edge="1" parent="1" source="cr-dec2" target="cr-act8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cr-arr17" value="" style="endArrow=classic;html=1;" edge="1" parent="1" source="cr-act8" target="cr-act9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cr-arr18" value="" style="endArrow=classic;html=1;" edge="1" parent="1" source="cr-act9" target="cr-act10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cr-arr19" value="" style="endArrow=classic;html=1;" edge="1" parent="1" source="cr-act10" target="cr-act11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cr-arr20" value="" style="endArrow=classic;html=1;" edge="1" parent="1" source="cr-act11" target="cr-act12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cr-arr21" value="" style="endArrow=classic;html=1;" edge="1" parent="1" source="cr-act12" target="cr-act13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cr-arr22" value="" style="endArrow=classic;html=1;" edge="1" parent="1" source="cr-act13" target="cr-dec4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cr-arr23" value="Tidak" style="endArrow=classic;html=1;" edge="1" parent="1" source="cr-dec4" target="cr-err3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cr-arr24" value="" style="endArrow=classic;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="cr-err3" target="cr-act10">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="730" y="930" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cr-arr25" value="Ya" style="endArrow=classic;html=1;" edge="1" parent="1" source="cr-dec4" target="cr-act14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cr-arr26" value="" style="endArrow=classic;html=1;" edge="1" parent="1" source="cr-act14" target="cr-act15">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cr-arr27" value="" style="endArrow=classic;html=1;" edge="1" parent="1" source="cr-act15" target="cr-act16">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cr-arr28" value="" style="endArrow=classic;html=1;" edge="1" parent="1" source="cr-act16" target="cr-end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cr-arr29" value="" style="endArrow=classic;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="cr-cancel" target="cr-end">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="100" y="1555" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  
+  <diagram id="activity-view-list" name="3. Lihat Daftar Laporan">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- Title -->
+        <mxCell id="vl-title" value="Activity Diagram: Lihat Daftar Laporan" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="250" y="20" width="350" height="30" as="geometry" />
+        </mxCell>
+        
+        <!-- Initial Node -->
+        <mxCell id="vl-start" value="" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="410" y="70" width="30" height="30" as="geometry" />
+        </mxCell>
+        
+        <!-- Buka Halaman Utama -->
+        <mxCell id="vl-act1" value="Buka Halaman Utama" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="355" y="130" width="140" height="40" as="geometry" />
+        </mxCell>
+        
+        <!-- Query Database -->
+        <mxCell id="vl-act2" value="Query Database Lokal" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="355" y="200" width="140" height="40" as="geometry" />
+        </mxCell>
+        
+        <!-- Decision: Ada Data -->
+        <mxCell id="vl-dec1" value="Ada&#xa;Data?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="370" y="270" width="110" height="70" as="geometry" />
+        </mxCell>
+        
+        <!-- Tampilkan Pesan Kosong -->
+        <mxCell id="vl-act3" value="Tampilkan&#xa;Pesan Kosong" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="180" y="280" width="100" height="50" as="geometry" />
+        </mxCell>
+        
+        <!-- Urutkan -->
+        <mxCell id="vl-act4" value="Urutkan Berdasarkan&#xa;Tanggal Terbaru" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="355" y="370" width="140" height="50" as="geometry" />
+        </mxCell>
+        
+        <!-- Tampilkan List -->
+        <mxCell id="vl-act5" value="Tampilkan List&#xa;Card Laporan" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="355" y="450" width="140" height="50" as="geometry" />
+        </mxCell>
+        
+        <!-- Decision: Aksi -->
+        <mxCell id="vl-dec2" value="Aksi&#xa;Pengguna?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="370" y="530" width="110" height="70" as="geometry" />
+        </mxCell>
+        
+        <!-- Buka Detail -->
+        <mxCell id="vl-act6" value="Buka Detail&#xa;Laporan" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="560" y="540" width="100" height="50" as="geometry" />
+        </mxCell>
+        
+        <!-- Final Node -->
+        <mxCell id="vl-end" value="" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#000000;strokeWidth=3;" vertex="1" parent="1">
+          <mxGeometry x="410" y="640" width="30" height="30" as="geometry" />
+        </mxCell>
+        
+        <!-- Arrows -->
+        <mxCell id="vl-arr1" value="" style="endArrow=classic;html=1;" edge="1" parent="1" source="vl-start" target="vl-act1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="vl-arr2" value="" style="endArrow=classic;html=1;" edge="1" parent="1" source="vl-act1" target="vl-act2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="vl-arr3" value="" style="endArrow=classic;html=1;" edge="1" parent="1" source="vl-act2" target="vl-dec1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="vl-arr4" value="Tidak" style="endArrow=classic;html=1;" edge="1" parent="1" source="vl-dec1" target="vl-act3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="vl-arr5" value="" style="endArrow=classic;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="vl-act3" target="vl-end">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="230" y="655" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="vl-arr6" value="Ya" style="endArrow=classic;html=1;" edge="1" parent="1" source="vl-dec1" target="vl-act4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="vl-arr7" value="" style="endArrow=classic;html=1;" edge="1" parent="1" source="vl-act4" target="vl-act5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="vl-arr8" value="" style="endArrow=classic;html=1;" edge="1" parent="1" source="vl-act5" target="vl-dec2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="vl-arr9" value="Tap Card" style="endArrow=classic;html=1;" edge="1" parent="1" source="vl-dec2" target="vl-act6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="vl-arr10" value="Pull Refresh" style="endArrow=classic;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="vl-dec2" target="vl-act2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="600" y="565" />
+              <mxPoint x="600" y="220" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="vl-arr11" value="Keluar" style="endArrow=classic;html=1;" edge="1" parent="1" source="vl-dec2" target="vl-end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="vl-arr12" value="" style="endArrow=classic;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="vl-act6" target="vl-end">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="610" y="655" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  
+  <diagram id="activity-delete" name="4. Hapus Laporan">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- Title -->
+        <mxCell id="del-title" value="Activity Diagram: Hapus Laporan" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="275" y="20" width="300" height="30" as="geometry" />
+        </mxCell>
+        
+        <!-- Initial Node -->
+        <mxCell id="del-start" value="" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="410" y="70" width="30" height="30" as="geometry" />
+        </mxCell>
+        
+        <!-- Tekan Hapus -->
+        <mxCell id="del-act1" value="Tekan Tombol Hapus" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="355" y="130" width="140" height="40" as="geometry" />
+        </mxCell>
+        
+        <!-- Tampilkan Dialog -->
+        <mxCell id="del-act2" value="Tampilkan Dialog&#xa;Konfirmasi" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="355" y="200" width="140" height="50" as="geometry" />
+        </mxCell>
+        
+        <!-- Decision: Konfirmasi -->
+        <mxCell id="del-dec1" value="Konfirmasi&#xa;Hapus?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="370" y="280" width="110" height="70" as="geometry" />
+        </mxCell>
+        
+        <!-- Tutup Dialog -->
+        <mxCell id="del-act3" value="Tutup Dialog" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="180" y="290" width="100" height="40" as="geometry" />
+        </mxCell>
+        
+        <!-- Hapus Foto -->
+        <mxCell id="del-act4" value="Hapus Foto&#xa;dari Storage" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="355" y="380" width="140" height="50" as="geometry" />
+        </mxCell>
+        
+        <!-- Hapus dari DB -->
+        <mxCell id="del-act5" value="Hapus Data&#xa;dari Database" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="355" y="460" width="140" height="50" as="geometry" />
+        </mxCell>
+        
+        <!-- Decision: Berhasil -->
+        <mxCell id="del-dec2" value="Berhasil?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="370" y="540" width="110" height="70" as="geometry" />
+        </mxCell>
+        
+        <!-- Error -->
+        <mxCell id="del-act6" value="Tampilkan&#xa;Pesan Error" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="180" y="550" width="100" height="50" as="geometry" />
+        </mxCell>
+        
+        <!-- Notifikasi Sukses -->
+        <mxCell id="del-act7" value="Tampilkan&#xa;Notifikasi Sukses" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="355" y="640" width="140" height="50" as="geometry" />
+        </mxCell>
+        
+        <!-- Refresh List -->
+        <mxCell id="del-act8" value="Refresh Daftar&#xa;Laporan" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="355" y="720" width="140" height="50" as="geometry" />
+        </mxCell>
+        
+        <!-- Final Node -->
+        <mxCell id="del-end" value="" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#000000;strokeWidth=3;" vertex="1" parent="1">
+          <mxGeometry x="410" y="800" width="30" height="30" as="geometry" />
+        </mxCell>
+        
+        <!-- Arrows -->
+        <mxCell id="del-arr1" value="" style="endArrow=classic;html=1;" edge="1" parent="1" source="del-start" target="del-act1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="del-arr2" value="" style="endArrow=classic;html=1;" edge="1" parent="1" source="del-act1" target="del-act2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="del-arr3" value="" style="endArrow=classic;html=1;" edge="1" parent="1" source="del-act2" target="del-dec1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="del-arr4" value="Batal" style="endArrow=classic;html=1;" edge="1" parent="1" source="del-dec1" target="del-act3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="del-arr5" value="" style="endArrow=classic;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="del-act3" target="del-end">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="230" y="815" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="del-arr6" value="Ya" style="endArrow=classic;html=1;" edge="1" parent="1" source="del-dec1" target="del-act4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="del-arr7" value="" style="endArrow=classic;html=1;" edge="1" parent="1" source="del-act4" target="del-act5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="del-arr8" value="" style="endArrow=classic;html=1;" edge="1" parent="1" source="del-act5" target="del-dec2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="del-arr9" value="Tidak" style="endArrow=classic;html=1;" edge="1" parent="1" source="del-dec2" target="del-act6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="del-arr10" value="" style="endArrow=classic;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="del-act6" target="del-end">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="230" y="815" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="del-arr11" value="Ya" style="endArrow=classic;html=1;" edge="1" parent="1" source="del-dec2" target="del-act7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="del-arr12" value="" style="endArrow=classic;html=1;" edge="1" parent="1" source="del-act7" target="del-act8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="del-arr13" value="" style="endArrow=classic;html=1;" edge="1" parent="1" source="del-act8" target="del-end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
